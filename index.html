@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Status Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Семантический тег header -->
+    <header>
+        <h1>📊 Панель мониторинга состояния сервера</h1>
+        <button id="theme-toggle" aria-label="Переключить тему">🌗</button>
+    </header>
+
+    <!-- Семантический тег main -->
+    <main class="dashboard-grid">
+        
+        <!-- Секция 1: Часы -->
+        <section class="card">
+            <h2>⏱ Текущее время</h2>
+            <div class="time-display" id="clock-time">00:00:00</div>
+            <div class="date-display" id="clock-date">Загрузка...</div>
+        </section>
+
+        <!-- Секция 2: Статус сервера -->
+        <section class="card">
+            <h2>🖥 Статус сервера</h2>
+            <div class="status-info">
+                <span class="indicator" id="status-indicator"></span>
+                <span id="status-text">Не проверено</span>
+            </div>
+            <button id="check-status-btn">Проверить статус</button>
+            <div class="spinner hidden" id="loader"></div>
+        </section>
+
+        <!-- Секция 3: Форма профиля -->
+        <section class="card">
+            <h2>👤 Профиль</h2>
+            <form id="profile-form" novalidate>
+                <div class="form-group">
+                    <label for="username">Имя пользователя:</label>
+                    <input type="text" id="username" name="username" placeholder="Введите имя">
+                    <span class="error" id="username-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="email">Электронная почта:</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.com">
+                    <span class="error" id="email-error"></span>
+                </div>
+                <button type="submit">Отправить</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Семантический тег footer -->
+    <footer>
+        <p>&copy; Проект Dashboard |</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
